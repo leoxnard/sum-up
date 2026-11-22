@@ -33,7 +33,7 @@ keyword matcher misses. Everything degrades gracefully without them.
 
 ## Production
 
-Self-hosted at <https://sum-up.leonardsima.de> — a Docker container behind Cloudflare.
+Self-hosted at <https://sum-up.leoshub.de> — a Docker container behind Cloudflare.
 
 - Apply `supabase/migration/0001_init.sql` to the production database.
 - Build and run the image from `Dockerfile`; it serves on port 3000

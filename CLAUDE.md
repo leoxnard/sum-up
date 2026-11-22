@@ -18,7 +18,7 @@ when a decision changes. `README.md` covers setup and deployment.
 React Router 8 (framework mode, SSR) · React 19 · Tailwind 4 · TypeScript
 (strict) · Vite 8 · Vitest 4 · Postgres via `postgres.js` · Supabase (Postgres +
 Realtime broadcast) · Gemini (optional) · self-hosted: a Docker container built
-from `Dockerfile`, served behind Cloudflare at `sum-up.leonardsima.de`.
+from `Dockerfile`, served behind Cloudflare at `sum-up.leoshub.de`.
 
 **There is no Vercel.** The app once ran there and the move left dead
 platform-specific config behind — `vercel.json` silently stopped sending any of
@@ -252,7 +252,7 @@ review list. All of them funnel through `runExtraction()`
 
 ### Analytics
 
-Umami, self-hosted on `analytics.leonardsima.de` — same machine as the app, so
+Umami, self-hosted on `analytics.leoshub.de` — same machine as the app, so
 no data leaves our infrastructure. The website id and host are constants in
 `lib/analytics.ts`, not env vars: the id is in the served HTML anyway, and a
 deploy needs no configuration. `UMAMI_DOMAINS` keeps dev and previews out of the

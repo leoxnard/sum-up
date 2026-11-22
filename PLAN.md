@@ -142,11 +142,11 @@ Agreed in a grilling session on 2026-07-18; this file is the spec of record.
 - **Security headers**: set by a root `middleware` in `root.tsx`, not by host config —
   `Referrer-Policy: no-referrer`, `nosniff`, `X-Frame-Options: DENY` everywhere, plus
   `X-Robots-Tag: noindex, nofollow` on `/g/*`.
-- **Analytics**: self-hosted Umami on `analytics.leonardsima.de`; every URL passes through
+- **Analytics**: self-hosted Umami on `analytics.leoshub.de`; every URL passes through
   `scrubUrl()` so the group slug never leaves the device. No personal data in events.
 - **Env**: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GEMINI_API_KEY` (user-supplied).
 - **Hosting**: self-hosted. The container is built from `Dockerfile` (`npm run start` →
-  `react-router-serve`) and served behind Cloudflare at https://sum-up.leonardsima.de.
+  `react-router-serve`) and served behind Cloudflare at https://sum-up.leoshub.de.
   **No Vercel** — see the note in `CLAUDE.md` about the dead config that migration left
   behind. Nothing platform-specific belongs in this repo.
 - **Database**: Postgres. When the connection string points at Supabase's Supavisor

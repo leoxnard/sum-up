@@ -1,5 +1,5 @@
 /**
- * Umami, self-hosted on analytics.leonardsima.de. The instance runs on the same
+ * Umami, self-hosted on analytics.leoshub.de. The instance runs on the same
  * machine as the app, so nothing leaves our own infrastructure.
  *
  * The website id and host sit here rather than in an env var: the id is visible
@@ -10,9 +10,9 @@
  * no amounts. Counters and coarse categories only.
  */
 
-export const UMAMI_SRC = "https://analytics.leonardsima.de/script.js";
+export const UMAMI_SRC = "https://analytics.leoshub.de/script.js";
 export const UMAMI_WEBSITE_ID = "2d684050-70ea-4af2-9360-98cf164c8c15";
-export const UMAMI_DOMAINS = "sum-up.leonardsima.de";
+export const UMAMI_DOMAINS = "sum-up.leoshub.de";
 
 /**
  * Replaces a group slug anywhere in the reported URL with a placeholder.
