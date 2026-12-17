@@ -8,7 +8,7 @@ import type { CategoryKey } from "../types";
 // "-latest" aliases stay valid as Google rotates models under them; verified
 // working against a fresh free-tier API key (dated gemini-2.5-* ids were
 // rejected as "no longer available to new users", and pro requires billing).
-const DEFAULT_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.1-flash-lite"];
+const DEFAULT_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"];
 
 export function modelChain(): string[] {
   const fromEnv = process.env.GEMINI_MODELS;
