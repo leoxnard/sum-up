@@ -306,6 +306,10 @@ function EntryFields({ snapshot, kind, me, entry }: Props) {
       <AmountPad
         raw={amountRaw}
         currency={currency}
+        onCurrencyChange={(next) => {
+          setCurrency(next);
+          setRateAuto(true);
+        }}
         onChange={(next) => {
           setAmountRaw(next);
           setRows((current) => rebalance(current, parseAmountToCents(next), mode));
@@ -332,22 +336,6 @@ function EntryFields({ snapshot, kind, me, entry }: Props) {
             />
           </Field>
         )}
-
-        {/* 31 ECB currencies is a chip wall — this one stays a select. */}
-        <Field label={t.currency}>
-          <select
-            value={currency}
-            onChange={(e) => {
-              setCurrency(e.target.value);
-              setRateAuto(true);
-            }}
-            className="input"
-          >
-            {CURRENCIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
-        </Field>
 
         {isForeign && (
           <Field label={`${t.exchangeRate} — ${t.exchangeRateHint(currency, group.baseCurrency)}`}>
@@ -675,10 +663,12 @@ function AmountPad({
   currency,
   caption,
   onChange,
+  onCurrencyChange,
 }: {
   raw: string;
   currency: string;
   caption: string | null;
+  onCurrencyChange: (next: string) => void;
   onChange: (next: string) => void;
 }) {
   const { t } = useT();
@@ -736,12 +726,26 @@ function AmountPad({
           inputMode="none"
           placeholder="0.00"
           aria-label={t.amount}
-          className="num w-full border-0 bg-transparent p-0 text-center text-[3.125rem] leading-none tracking-[-0.03em] outline-none placeholder:text-[var(--text-3)]"
+          // Sized to its content so the currency sits right behind the number
+          // instead of at the far edge of a full-width field.
+          style={{ width: `${Math.max((raw || "0.00").length, 1) + 0.3}ch` }}
+          className="num min-w-0 max-w-[75%] border-0 bg-transparent p-0 text-right text-[3.125rem] leading-none tracking-[-0.03em] outline-none placeholder:text-[var(--text-3)]"
         />
+        {/* 31 ECB currencies is a chip wall — this one stays a select. */}
+        <select
+          value={currency}
+          onChange={(e) => onCurrencyChange(e.target.value)}
+          aria-label={t.currency}
+          className="cursor-pointer appearance-none rounded-lg border-0 bg-transparent px-1 py-0 text-[1.5rem] font-medium text-[var(--text-2)] underline decoration-dotted decoration-1 underline-offset-[6px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+        >
+          {CURRENCIES.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
       </div>
-      <p className="mt-1.5 text-center text-[0.78125rem] text-[var(--text-2)]">
-        {caption ?? currency}
-      </p>
+      {caption && (
+        <p className="mt-1.5 text-center text-[0.78125rem] text-[var(--text-2)]">{caption}</p>
+      )}
 
       <div className="mt-4 grid grid-cols-3 gap-2.5">
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((key) => (
